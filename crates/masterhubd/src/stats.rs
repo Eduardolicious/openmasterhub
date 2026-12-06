@@ -93,6 +93,10 @@ impl Stats {
                 let f = ram_usage()?;
                 gauge(f, format!("{:.0}%", f * 100.0), "RAM")
             }
+            Widget::SwapUsage => {
+                let f = swap_usage()?;
+                gauge(f, format!("{:.0}%", f * 100.0), "Swap")
+            }
             Widget::CpuTemp => {
                 let t = self.cpu_temp()?;
                 gauge(t / 100.0, format!("{t:.0}°"), "CPU")
@@ -310,6 +314,16 @@ fn ram_usage() -> Option<f32> {
         info.lines().find(|l| l.starts_with(name))?.split_whitespace().nth(1)?.parse().ok()
     };
     let (total, avail) = (field("MemTotal:")?, field("MemAvailable:")?);
+    Some(1.0 - avail / total)
+}
+
+#[cfg(target_os = "linux")]
+fn swap_usage() -> Option<f32> {
+    let info = std::fs::read_to_string("/proc/meminfo").ok()?;
+    let field = |name: &str| -> Option<f32> {
+        info.lines().find(|l| l.starts_with(name))?.split_whitespace().nth(1)?.parse().ok()
+    };
+    let (total, avail) = (field("SwapTotal:")?, field("SwapFree:")?);
     Some(1.0 - avail / total)
 }
 
