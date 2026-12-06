@@ -10,6 +10,7 @@ export const WIDGETS: { kind: Widget['kind']; label: string; icon: Icon; lhm?: b
   { kind: 'cpu_usage', label: 'CPU usage', icon: Cpu },
   { kind: 'cpu_temp', label: 'CPU temp', icon: Thermometer, lhm: true },
   { kind: 'ram_usage', label: 'RAM', icon: MemoryStick },
+  { kind: 'swap_usage', label: 'Swap', icon: MemoryStick },
   { kind: 'gpu_usage', label: 'GPU usage', icon: Gpu },
   { kind: 'gpu_temp', label: 'GPU temp', icon: Thermometer, lhm: true },
   { kind: 'volume', label: 'Volume', icon: Volume2 },
